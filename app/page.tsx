@@ -1,3 +1,4 @@
+import { APP_RELEASE } from './software-release';
 import { HEARTLAND_NETWORK, HEARTLAND_EXTERNAL_LINKS } from '@heartland/ui';
 
 const APP_CAMPAIGN = 'utm_source=heartlandprotocol.org&utm_medium=referral&utm_campaign=ecosystem_navigation';
@@ -178,10 +179,10 @@ const SANDBOX_CAPABILITIES = [
 ];
 
 // Archived software/document identities of each ecosystem resource (Zenodo
-// version DOIs verified on 2026-09-30). The Toolkit and the article keep their
+// version DOIs). The Toolkit and the article keep their
 // own identities elsewhere on this page; these never stand in for them.
 const ECOSYSTEM_RELEASES: Partial<Record<string, { version: string; doi: string }>> = {
-  app: { version: 'v1.10.1', doi: '10.5281/zenodo.23076550' },
+  app: APP_RELEASE,
   scoring: { version: 'v1.0.2', doi: '10.5281/zenodo.23050660' },
   guide: { version: 'v0.2.2', doi: '10.5281/zenodo.23076500' },
   atlas: { version: 'v0.2.0', doi: '10.5281/zenodo.21323595' },
@@ -232,7 +233,7 @@ function Hero() {
     <section className="border-b border-grid bg-terminal">
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 px-6 py-20 md:grid-cols-12 md:py-28">
         <div className="md:col-span-7">
-          <p className="text-sm font-medium text-signal">Published resources · Toolkit V3.4.1 · App v1.10.1</p>
+          <p className="text-sm font-medium text-signal">Published resources · Toolkit V3.4.1 · App {APP_RELEASE.version}</p>
           <h1 className="mt-6 text-[clamp(2.6rem,6vw,5rem)] leading-[1.04] tracking-tight text-cool">
             Heart failure care{' '}<span className="font-display italic text-[#b4372d]">where there&apos;s no</span>{' '}cardiologist.
           </h1>
@@ -323,13 +324,13 @@ function EvidenceLab() {
   return (
     <section id="evidence-lab" className="scroll-mt-24 border-b border-grid bg-panel">
       <div className="mx-auto max-w-[1200px] px-6 py-24">
-        <p className="text-sm font-semibold text-signal">Published release · v1.10.1</p>
+        <p className="text-sm font-semibold text-signal">Published release · {APP_RELEASE.version}</p>
         <h2 className="mt-4 max-w-4xl text-[clamp(2rem,4.4vw,3.7rem)] leading-[1.08] tracking-tight text-cool">
           Follow the evidence.{' '}<span className="font-display italic text-[#b4372d]">Keep people in charge.</span>
         </h2>
         <p className="mt-6 max-w-3xl text-base leading-relaxed text-cool/80">
           Explore population replay, simulated outreach, English/Spanish check-ins, Copilot, Patient 360, pathways, coordination and assisted SBAR.
-          AI handles bounded language; registered rules set simulated routing; people own clinical judgment.
+          Follow a fictional case from the rule that flagged it to the decision a reviewer records. A shareable link reopens the same case. AI assists with language, registered rules determine simulated routing, and people retain clinical judgment.
         </p>
         <div className="mt-10 rounded-3xl border border-grid bg-terminal p-5 md:p-8">
           <p className="text-sm font-semibold text-[#b4372d]">Synthetic walkthrough · No clinical care</p>
@@ -376,8 +377,16 @@ function EvidenceLab() {
           <p className="text-base leading-relaxed text-cool/80">Selected emergency phrases and identifier patterns are screened; supported generated-text paths check selected prescriptive wording. Missing required answers remain visible. These bounded safeguards are not a guarantee that all unsafe input is detected. AI capacity limits and fallbacks apply.</p>
           <a href={appHref('/sandbox')} className="mt-5 inline-flex min-h-12 items-center justify-center rounded-full bg-cool px-6 text-base font-medium text-terminal hover:bg-alert">Explore the published synthetic sandbox →</a>
         </div>
+        <div className="mt-10 border-t border-grid pt-8">
+          <h3 className="text-2xl font-semibold text-cool">What changed in App {APP_RELEASE.version}</h3>
+          <dl className="mt-4 grid gap-5 text-base leading-relaxed md:grid-cols-2">
+            <div><dt className="font-semibold text-cool">Medication schedules and risk assessments</dt><dd className="mt-2 text-cool/80">The controlled workspace records confirmed schedules against the patient’s local day and saves all ten risk inputs with the scoring version.</dd></div>
+            <div><dt className="font-semibold text-cool">Alerts, messages and reports</dt><dd className="mt-2 text-cool/80">The team queue reconciles alerts on reconnect. A patient can explicitly mark a portal message as read. Reports and exports follow corrected or voided laboratory observations.</dd></div>
+          </dl>
+          <a href={`https://doi.org/${APP_RELEASE.doi}`} className="mt-5 inline-flex min-h-11 items-center font-semibold text-cool underline underline-offset-4">Cite this software release</a>
+        </div>
         <aside id="local-candidate" aria-labelledby="lab-candidate-title" className="mt-10 scroll-mt-44 rounded-3xl border-2 border-dashed border-cool/40 bg-terminal p-6 md:scroll-mt-24 md:p-8">
-          <p className="text-sm font-semibold text-cool">Implementation status · Deployed 1 October 2026</p>
+          <p className="text-sm font-semibold text-cool">Implementation history · Updated {APP_RELEASE.date}</p>
           <h3 id="lab-candidate-title" className="mt-3 text-2xl font-semibold text-cool">What is deployed, what is inactive, what still needs approval.</h3>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-cool/80">A software archive, a deployment and clinical approval are different kinds of evidence. This dated summary is not a live service-status check or authorization for patient care.</p>
           <div data-testid="recorded-checkpoint" className="mt-6 rounded-2xl border border-grid bg-panel p-5">
@@ -657,7 +666,7 @@ function Research() {
             <div className="grid gap-4 sm:grid-cols-2">
               <ResearchCard title="HEARTLAND article" subtitle="Cureus · peer-reviewed technical report" href="https://doi.org/10.7759/cureus.104817" note="Article DOI 10.7759/cureus.104817 · PMID 41948265. Not a clinical validation trial." />
               <ResearchCard title="Toolkit V3.4.1" subtitle="Zenodo · versioned implementation material" href="https://doi.org/10.5281/zenodo.23076249" note="Version DOI 10.5281/zenodo.23076249. Separate from the journal article and software." />
-              <ResearchCard title="App v1.10.1" subtitle="Zenodo · published software baseline" href="https://doi.org/10.5281/zenodo.23076550" note="Version DOI 10.5281/zenodo.23076550. Immutable source archive; deployed status is verified separately." />
+              <ResearchCard title={`App ${APP_RELEASE.version}`} subtitle="Zenodo · published software" href={`https://doi.org/${APP_RELEASE.doi}`} note={`Version DOI ${APP_RELEASE.doi}. The archive contains the tagged source for this release.`} />
               <ResearchCard title="OSF project" subtitle="Project materials and collaboration" href={HEARTLAND_EXTERNAL_LINKS.osf} note="Check each file and its date; a project page is not itself a new validation study." />
               <ResearchCard title="GLP-1 RA · Systematic Review" subtitle="Cureus · PMID 42292722" href="https://doi.org/10.7759/cureus.110621" note="Meta-analysis across the heart failure spectrum." />
               <ResearchCard title="Remote Monitoring · Systematic Review" subtitle="Cureus · PMID 42164012" href="https://doi.org/10.7759/cureus.109198" note="Meta-analysis with trial sequential analysis." />
@@ -666,7 +675,7 @@ function Research() {
             </div>
             <div className="rounded-2xl border border-grid bg-terminal p-6">
               <h3 className="text-lg font-semibold text-cool">Cite the resource you used.</h3>
-              <p className="mt-3 text-base leading-relaxed text-cool/80">Use the article DOI for the journal report, the Toolkit V3.4.1 DOI for its archived files, or the App v1.10.1 DOI for that software baseline. The companion cards identify the separately archived Pocket Guide v0.2.2, Scoring v1.0.2, Synthetic v0.3.1 and FHIR v0.3.0 source releases. Toolkit V3.4.1, App v1.10.1 and Pocket Guide v0.2.2 have separate published archives; a software archive is not evidence of clinical validation or a production deployment.</p>
+              <p className="mt-3 text-base leading-relaxed text-cool/80">Use the article DOI for the journal report, the Toolkit V3.4.1 DOI for its archived files, or the App {APP_RELEASE.version} DOI for that software baseline. The companion cards identify the separately archived Pocket Guide v0.2.2, Scoring v1.0.2, Synthetic v0.3.1 and FHIR v0.3.0 source releases. Toolkit V3.4.1, App {APP_RELEASE.version} and Pocket Guide v0.2.2 have separate published archives; a software archive is not evidence of clinical validation or a production deployment.</p>
             </div>
           </div>
         </div>
