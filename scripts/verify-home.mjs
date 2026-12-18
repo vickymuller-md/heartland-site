@@ -1,9 +1,26 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 // Run after the normal Next build. No requests, credentials or source-string checks.
-const path = fileURLToPath(new URL('../.next/server/app/index.html', import.meta.url));
+const root = fileURLToPath(new URL('../', import.meta.url));
+// Next can move prerendered pages into the platform output before postbuild.
+const rendered = globSync(['.next/**/*.html', '.vercel/output/**/*.html'], { cwd: root })
+  .filter(file => !file.includes('/cache/') && !file.includes('/node_modules/'));
+function pagePath(route) {
+  const names = route === '/' ? ['index.html', 'page.html'] : ['implementation.html', 'implementation/index.html', 'implementation/page.html'];
+  const paths = rendered.filter(file => names.some(name => file.endsWith('/' + name)));
+  const canonical = 'https://heartlandprotocol.org' + route;
+  const match = paths.find(file => {
+    const path = root + file;
+    if (!existsSync(path)) return false;
+    const link = readFileSync(path, 'utf8').match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    return link && new URL(link).href === canonical;
+  });
+  assert.ok(match, `Missing rendered ${route}. HTML outputs: ${rendered.slice(0, 20).join(', ')}`);
+  return root + match;
+}
+const path = pagePath('/');
 const html = readFileSync(path, 'utf8'); // Missing output is a failure, never a skip.
 const stripScripts = source => source.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<!--[^]*?-->/g, '');
 const visible = stripScripts(html);
@@ -105,7 +122,7 @@ check(!/href="https:\/\/(?:www\.)?(?:cureus\.com|medrxiv\.org)\/?"/.test(visible
 const metadata = html.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? '';
 check(metadata.includes('synthetic') && !metadata.includes('peer-reviewed implementation framework and open-source toolkit'), 'Metadata must distinguish scope, not endorse all software as peer-reviewed');
 
-const exercise = stripScripts(readFileSync(new URL('../.next/server/app/implementation.html', import.meta.url), 'utf8'));
+const exercise = stripScripts(readFileSync(pagePath('/implementation'), 'utf8'));
 const pages = { '/': visible, '/implementation': exercise };
 for (const [route, markup] of Object.entries(pages)) {
   const ids = [...markup.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
