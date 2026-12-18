@@ -5,13 +5,14 @@ import { fileURLToPath } from 'node:url';
 // Run after the normal Next build. No requests, credentials or source-string checks.
 const path = fileURLToPath(new URL('../.next/server/app/index.html', import.meta.url));
 const html = readFileSync(path, 'utf8'); // Missing output is a failure, never a skip.
-const visible = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<!--[^]*?-->/g, '');
+const stripScripts = source => source.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<!--[^]*?-->/g, '');
+const visible = stripScripts(html);
 const textOf = value => value.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
 const text = textOf(visible);
 let checks = 0;
 function check(condition, message) { assert.ok(condition, message); checks++; }
-function section(id, tag = 'section') {
-  const match = visible.match(new RegExp(`<${tag}\\b[^>]*\\bid="${id}"[^>]*>([\\s\\S]*?)<\\/${tag}>`));
+function section(id, tag = 'section', source = visible) {
+  const match = source.match(new RegExp(`<${tag}\\b[^>]*\\bid="${id}"[^>]*>([\\s\\S]*?)<\\/${tag}>`));
   assert.ok(match, `Missing rendered ${tag} #${id}`);
   return match[1];
 }
@@ -58,6 +59,26 @@ for (const label of ['Pharmacy at any tier', 'Recognize, assess, authorize', 'Re
 }
 check(visible.includes('href="https://app.heartlandprotocol.org/guide#implementation-readiness"'), 'Missing public training guide');
 check(visible.includes('href="https://guide.heartlandprotocol.org/readiness"'), 'Missing printable pocket preparation page');
+const tiers = section('tiers');
+const profiles = [...tiers.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/g)].map(match => textOf(match[1]));
+assert.deepEqual(profiles, ['Paper and telephone', 'Digital and paper records', 'Regional coordination'], 'Tier titles must describe service capabilities without assigning facilities');
+check(text.includes('Clinical implementation companion') && text.includes('without assuming extra revenue'), 'Missing educational scope or funding boundary');
+check(text.includes('cannot establish eligibility to bill Medicare for remote patient monitoring'), 'Analog contact must not imply billing eligibility');
+for (const label of ['facility name or rural location cannot determine its tier', 'Patient risk and clinical urgency remain separate', 'Rural Emergency Hospital', 'no local acute inpatient unit', 'eight self-reported categories', 'lowest selected level', 'cannot verify readiness']) {
+  check(textOf(tiers).includes(label), `Capability boundary missing: ${label}`);
+}
+check(tiers.includes('href="https://app.heartlandprotocol.org/tier-selector?'), 'Missing tier profile self-assessment');
+const readiness = section('readiness');
+for (const label of ['until the recipient accepts the specific task', 'when advice returns', 'patients, caregivers and staff', 'protected hours', 'minimum observations and progression criteria']) {
+  check(textOf(readiness).toLowerCase().includes(label), `Local preparation missing: ${label}`);
+}
+const feasibility = section('feasibility', 'aside');
+check(readiness.includes(feasibility), 'Proposed study must remain in the readiness section');
+for (const label of ['Proposed feasibility study', 'After local approval', '90 days', 'No site participation or pilot results are claimed', 'Pause unsafe activities', '12 months in total only if agreed criteria are met and the sites approve', 'cannot establish clinical benefit or validate the risk score']) {
+  check(textOf(feasibility).includes(label), `Study limit missing: ${label}`);
+}
+check(!/<(?:form|input|button|iframe)\b/i.test(readiness), 'Proposed evaluation must not accept registrations or patient data');
+check(!/Toolkit V3\.5|App v1\.12|Pocket Guide v0\.3/i.test(text), 'Keep unreleased candidates separate from the published archives');
 for (const doi of ['10.5281/zenodo.23050660', '10.5281/zenodo.23076500', '10.5281/zenodo.25369928', '10.5281/zenodo.22132635', '10.5281/zenodo.23051476', '10.5281/zenodo.23050675']) {
   check(visible.includes(`href="https://doi.org/${doi}"`), `Missing companion archive link: ${doi}`);
 }
@@ -83,7 +104,58 @@ check(!/18566403|v3\.2|Not a medical device|No patient health information is eve
 check(!/href="https:\/\/(?:www\.)?(?:cureus\.com|medrxiv\.org)\/?"/.test(visible), 'Generic homepages must not stand in for a publication');
 const metadata = html.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? '';
 check(metadata.includes('synthetic') && !metadata.includes('peer-reviewed implementation framework and open-source toolkit'), 'Metadata must distinguish scope, not endorse all software as peer-reviewed');
-const ids = [...visible.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
-check(new Set(ids).size === ids.length, 'Duplicate IDs in generated home');
-for (const match of visible.matchAll(/href="#([^"]+)"/g)) check(ids.includes(match[1]), `Broken in-page destination #${match[1]}`);
-console.log(`Home verification passed: ${checks} checks on ${path}`);
+
+const exercise = stripScripts(readFileSync(new URL('../.next/server/app/implementation.html', import.meta.url), 'utf8'));
+const pages = { '/': visible, '/implementation': exercise };
+for (const [route, markup] of Object.entries(pages)) {
+  const ids = [...markup.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+  check(new Set(ids).size === ids.length, `Duplicate IDs in ${route}`);
+  check(textOf(markup).includes('v3.5.0-rc.1 · Pending clinical review'), `Missing candidate status on ${route}`);
+  check(markup.includes('href="https://doi.org/10.5281/zenodo.23076249"'), `Missing published toolkit on ${route}`);
+  const canonical = markup.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+  check(canonical && new URL(canonical).href === `https://heartlandprotocol.org${route}`, `Canonical mismatch on ${route}`);
+  for (const [, target, id] of markup.matchAll(/href="(\/[^"#]*)?#([^"]+)"/g)) {
+    check(pages[target || route]?.includes(` id="${id}"`), `Broken link from ${route} to ${target || route}#${id}`);
+  }
+}
+check(visible.includes('href="/implementation"'), 'Missing direct rehearsal link');
+for (const id of ['capacity', 'handoff', 'workload', 'pilot', 'resources']) {
+  check(visible.includes(`href="/implementation#${id}"`), `Missing home link to ${id}`);
+  check(exercise.includes(`href="#${id}"`), `Missing step navigation to ${id}`);
+}
+const step = id => section(id, 'section', exercise);
+const capacity = step('capacity');
+check((capacity.match(/<select\b/g) ?? []).length === 8, 'Expected eight independently rated functions');
+check((capacity.match(/<option\b[^>]*value="U"[^>]*selected/g) ?? []).length === 8, 'All coverage states must begin unverified');
+for (const label of ['Risk assessment', 'Medication review and access', 'Monitoring', 'Discharge education', 'Follow-up and laboratory review', 'Staffing and cover', 'Community support', 'Financial access', 'cannot assign a tier or determine readiness']) {
+  check(textOf(capacity).includes(label), `Missing shift assessment content: ${label}`);
+}
+check(!/<(?:form|textarea|iframe)\b|<input\b(?![^>]*\btype="radio")/i.test(exercise), 'Never collect identifiers or free text on the rehearsal page');
+check((step('handoff').match(/<details\b/g) ?? []).length === 4, 'Expected four handoff decisions');
+check((step('workload').match(/type="radio"/g) ?? []).length === 3, 'Expected three staffing scenarios');
+for (const label of ['17.85', '18.00', '10.90', '9.00', '1.90 hours uncovered', 'base month excludes meetings and supervision']) {
+  check(textOf(step('workload')).includes(label), `Missing T1 baseline or scope: ${label}`);
+}
+for (const label of ['separate authorization', '90 days', 'two consecutive monthly reviews', 'Pause immediately', 'Adapt and review again', 'Consider continuation', '12 months in total', 'cannot establish clinical benefit or validate the risk score']) {
+  check(textOf(step('pilot')).includes(label), `Missing proposed study boundary: ${label}`);
+}
+const resources = step('resources');
+check(resources.includes('href="https://app.heartlandprotocol.org/guide#implementation-readiness"'), 'Missing App readiness link');
+for (const url of ['guide.heartlandprotocol.org/readiness#resources', 'atlas.heartlandprotocol.org/about#local-planning', 'scoring.heartlandprotocol.org/#calculator']) {
+  check(resources.includes(`href="https://${url}"`), `Missing companion route: ${url}`);
+}
+for (const url of ['synthetic.heartlandprotocol.org/#handoff', 'redcap.heartlandprotocol.org/#coverage', 'fhir.heartlandprotocol.org/#coverage']) {
+  check(step('handoff').includes(`href="https://${url}"`), `Missing handoff comparison: ${url}`);
+}
+check(textOf(step('handoff')).includes('SYN-01') && textOf(step('handoff')).includes('no automatic import'), 'Missing manual comparison boundary');
+const files = ['overview.pdf', 'protocol.pdf', 'resource-profiles.html', 'site-worksheets.pdf', 'local-readiness-training.md', 'workload.xlsx', 'site-and-pilot.md'];
+const urls = [...resources.matchAll(/href="(\/resources\/[^"]+)"/g)].map(match => match[1]);
+assert.deepEqual(urls.sort(), files.map(file => `/resources/heartland-${file}`).sort(), 'Resource list must match the exercise');
+for (const url of urls) {
+  const bytes = readFileSync(new URL(`../public${url}`, import.meta.url));
+  check(bytes.length > 0, `Empty rehearsal material: ${url}`);
+  if (url.endsWith('.pdf')) check(bytes.subarray(0, 5).toString() === '%PDF-', `Invalid PDF: ${url}`);
+  else if (url.endsWith('.xlsx')) check(bytes.subarray(0, 2).toString() === 'PK', `Invalid workbook: ${url}`);
+  else check(bytes.toString().includes('v3.5.0-rc.1'), `Candidate version missing from ${url}`);
+}
+console.log(`Home and implementation verification passed: ${checks} checks on ${path} and implementation.html`);

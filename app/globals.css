@@ -26,8 +26,46 @@ body {
     font-family: var(--font-editorial), 'Sora', system-ui, sans-serif;
 }
 
-a:focus-visible {
-    outline: 2px solid var(--color-alert);
-    outline-offset: 2px;
+:where(a, summary, button, select):focus-visible {
+    outline: 3px solid #b4372d;
+    outline-offset: 3px;
     border-radius: 4px;
+}
+
+/* A wrapped masthead must not obscure anchor destinations or keyboard focus. */
+body > header nav a { align-items: center; }
+@media (max-width: 23rem) {
+    body > header > div { padding: .75rem .625rem; gap: .375rem; }
+    body > header > div > div > a { padding-inline: .75rem; }
+}
+html { scroll-padding-top: 6rem; }
+@media (max-width: 64rem) {
+    body > header { position: static; }
+    html { scroll-padding-top: 1rem; }
+}
+@media print {
+    body > header, body > footer, main nav { display: none; }
+    main :is(article, li, tr) { break-inside: avoid; }
+    .implementation-guide {
+        font-size: 10pt;
+        line-height: 1.35;
+    }
+    .implementation-guide section + section { break-before: page; }
+    .implementation-guide section > div {
+        display: block;
+        padding: 10pt 0;
+    }
+    .implementation-guide :is(h2, p, legend, dl, ol, ul, fieldset, a) { margin-top: 6pt; }
+    .implementation-guide :is(p, li, a, label, select, summary, dl, dd, legend) {
+        font-size: 10pt;
+        min-height: auto;
+        line-height: 1.35;
+    }
+    .implementation-guide h2 { font-size: 17pt; }
+    .implementation-guide :is(li, summary, a, [role="status"]) { padding-block: 4pt; }
+    .implementation-guide button, .implementation-guide input { display: none; }
+    .implementation-guide :is(label, select) { color: var(--color-cool); }
+    .implementation-guide label:has(input:checked) { font-weight: bold; border-width: 2pt; }
+    .implementation-guide details::details-content { display: block; content-visibility: visible; }
+    .implementation-guide summary { list-style: none; font-weight: 600; text-decoration: none; }
 }

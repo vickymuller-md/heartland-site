@@ -1,5 +1,6 @@
 import { APP_RELEASE } from './software-release';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Sora, Instrument_Serif, Geist } from 'next/font/google';
 import { Masthead, HeartLineMark, HEARTLAND_NETWORK } from '@heartland/ui';
 import { WebAnalytics } from './web-analytics';
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
     template: '%s · HEARTLAND Protocol',
   },
   description:
-    `Explore the HEARTLAND article, Toolkit V3.4.1 and App ${APP_RELEASE.version}. Follow a synthetic case and inspect medication schedules, risk assessments, portal receipts and reports for rural heart failure implementation research.`,
+    `Explore the HEARTLAND article, Toolkit V3.4.1 and App ${APP_RELEASE.version}. Use synthetic cases to compare staffing, referral pathways and follow-up across rural heart failure care teams.`,
   openGraph: {
     title: 'HEARTLAND Protocol',
     description:
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary',
     title: 'HEARTLAND Protocol',
-    description: 'Heart failure care where there is no cardiologist.',
+    description: 'Explore how rural primary care teams and regional specialists can coordinate heart failure follow-up.',
   },
   authors: [
     { name: 'Vicky Muller Ferreira, MD', url: 'https://orcid.org/0009-0009-1099-5690' },
@@ -68,13 +69,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${sora.variable} ${instrumentSerif.variable} ${geist.variable} ${soraMono.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-terminal font-editorial text-cool antialiased [overflow-wrap:anywhere] selection:bg-alert/40 selection:text-cool [&_header>div]:flex-wrap [&_header>div]:gap-4 [&_header_a]:min-h-11 [&_header_nav_a]:inline-flex">
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-panel focus:p-4">Skip to content</a>
         <Masthead
           currentSite="home"
+          homeHref="/"
           navItems={[
-            { label: 'Evidence Lab', href: '#evidence-lab' },
-            { label: 'Modules', href: '#modules' },
-            { label: 'Tiers', href: '#tiers' },
-            { label: 'Evidence', href: '#evidence' },
+            { label: 'Implementation', href: '/implementation' },
+            { label: 'Evidence Lab', href: '/#evidence-lab' },
+            { label: 'Modules', href: '/#modules' },
+            { label: 'Evidence', href: '/#evidence' },
           ]}
           secondaryCta={{
             label: 'App',
@@ -87,12 +90,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             external: true,
           }}
         />
-        <main className="flex-1">{children}</main>
+        <main id="main-content" className="flex-1 scroll-mt-44" tabIndex={-1}>{children}</main>
         <footer className="border-t border-grid bg-terminal">
           <div className="mx-auto max-w-[1200px] px-6 py-16">
             <div className="grid gap-10 md:grid-cols-12">
               <div className="md:col-span-6">
-                <a href="https://heartlandprotocol.org" className="inline-flex min-h-11 items-center gap-3 text-lg font-semibold"><HeartLineMark className="h-7 w-7 text-alert" />Heartland</a>
+                <Link href="/" className="inline-flex min-h-11 items-center gap-3 text-lg font-semibold"><HeartLineMark className="h-7 w-7 text-alert" />Heartland</Link>
+                <p><Link href="/implementation#resources" className="inline-flex min-h-11 items-center font-medium text-signal-deep underline underline-offset-4">Synthetic rehearsal materials</Link></p>
                 <p className="mt-4 max-w-xl text-base leading-relaxed text-cool/80">A published implementation framework, a versioned toolkit and an open-source companion App. Article review, software testing and clinical validation are distinct.</p>
                 <p className="mt-5 max-w-xl text-base leading-relaxed text-cool/80">For licensed professionals. This release does not establish FDA clearance or authorization, resolve medical-device classification, or replace clinical judgment or institutional policy. Public interactions are synthetic; authenticated workspaces remain controlled evaluation only. Real patient data and unsupervised clinical use are not authorized.</p>
               </div>

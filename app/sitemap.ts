@@ -1,5 +1,8 @@
 import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: 'https://heartlandprotocol.org/', changeFrequency: 'monthly', priority: 1 }];
+  return [
+    { url: 'https://heartlandprotocol.org/', changeFrequency: 'monthly', priority: 1 },
+    { url: 'https://heartlandprotocol.org/implementation', changeFrequency: 'monthly', priority: 0.8 },
+  ];
 }

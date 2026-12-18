@@ -1,5 +1,7 @@
 import { APP_RELEASE } from './software-release';
 import { HEARTLAND_NETWORK, HEARTLAND_EXTERNAL_LINKS } from '@heartland/ui';
+import Link from 'next/link';
+import { CANDIDATE_VERSION } from './implementation/materials';
 
 const APP_CAMPAIGN = 'utm_source=heartlandprotocol.org&utm_medium=referral&utm_campaign=ecosystem_navigation';
 
@@ -72,7 +74,7 @@ const MODULES: ModuleSpec[] = [
     points: [
       { label: 'Source and recency', detail: 'Distinguish when a measurement was collected from when it was entered or reviewed.' },
       { label: 'Review responsibility', detail: 'A displayed alert does not prove delivery or review. Emergency procedures and staffing must be defined locally.' },
-      { label: 'Operational feasibility', detail: 'Equipment, connectivity, workload and reimbursement need setting-specific assessment; this site promises no billing eligibility or revenue.' },
+      { label: 'Operational feasibility', detail: 'Budget for equipment, connectivity and staff time without assuming extra revenue. Verify device, documentation and payer requirements. Telephone calls or a paper diary alone cannot establish eligibility to bill Medicare for remote patient monitoring.' },
     ],
     artifact: { label: 'Explore remote monitoring', href: appHref('/remote-monitoring') },
     callout: 'Remote-monitoring trials evaluate specific care programs. Their findings do not establish the performance of this platform.',
@@ -94,7 +96,7 @@ const MODULES: ModuleSpec[] = [
     points: [
       { label: 'Structured handoff', detail: 'Situation, Background, Assessment and Recommendation (SBAR) provide a shared documentation structure.' },
       { label: 'Assisted drafting', detail: 'In the synthetic sandbox, compare AI-proposed Situation and Background wording before accepting it. Assessment and Recommendation remain provider-owned.' },
-      { label: 'Accountable follow-up', detail: 'Explore assignment, deadlines and next steps in fictional cases; real referrals and delivery require a governed operational workflow.' },
+      { label: 'Accountable follow-up', detail: 'In a fictional case, ask the receiving clinician to confirm the task and due time. Verify that the plan comes back and that someone accepts each remaining action.' },
     ],
     artifact: { label: 'Explore SBAR in the synthetic sandbox', href: appHref('/sandbox') },
     callout: 'A draft, a saved handoff and a completed real-world contact are different states.',
@@ -103,8 +105,8 @@ const MODULES: ModuleSpec[] = [
     number: '08', slug: 'module-08', title: 'Implementation Guidance',
     problem: 'Plan around local staffing, infrastructure and governance before any real-world activation.',
     points: [
-      { label: 'Resource tiers', detail: 'Compare paper-first, mixed digital/analog and regional coordination settings without treating a tier as clinical authorization.' },
-      { label: 'Readiness', detail: 'Define ownership, essential education, downtime procedures, review capacity and escalation coverage.' },
+      { label: 'Resource tiers', detail: 'Compare what a team can provide locally with the work a partner has agreed to cover. Leave any unverified service open for review.' },
+      { label: 'Readiness', detail: 'Check protected time by role and shift, backup coverage, safety education, downtime procedures and escalation routes.' },
       { label: 'Evaluation', detail: 'Start with synthetic rehearsal. Any study or clinical activation requires its own approved plan and applicable institutional permissions.' },
     ],
     artifact: { label: 'Explore tier selector', href: appHref('/tier-selector') },
@@ -113,28 +115,28 @@ const MODULES: ModuleSpec[] = [
 ];
 
 const TIERS = [
-  { tier: 'Tier 1', setting: 'Critical Access Hospital', staffing: 'Paper-first or low-connectivity planning',
-    foundation: 'Identify the clinical lead, essential education and follow-up owner.',
-    rehearsal: 'Walk through a fictional case using a paper diary and telephone workflow.',
-    gate: 'Confirm coverage, documentation and escalation before any real-world use.',
-    question: 'Can the team identify who owns each unresolved item?' },
-  { tier: 'Tier 2', setting: 'FQHC / Community Hospital', staffing: 'Mixed digital and analog planning',
-    foundation: 'Map review capacity, access needs and the digital/analog handoff.',
-    rehearsal: 'Test missing answers, unavailable staff and downtime with fictional cases.',
-    gate: 'Verify approved clinical content, security and communication arrangements.',
-    question: 'Does every handoff retain its source and next owner?' },
-  { tier: 'Tier 3', setting: 'Regional HF Center', staffing: 'Regional coordination planning',
-    foundation: 'Define responsibilities across the hub and participating sites.',
-    rehearsal: 'Rehearse cross-site escalation, access boundaries and reconciliation.',
-    gate: 'Confirm institutional approvals, validation and an evaluation plan.',
-    question: 'Can the network trace a case without assuming a contact was completed?' },
+  { tier: 'Tier 1', profile: 'Paper and telephone',
+    foundation: 'Identify who teaches, calls, reviews the paper log and covers an absent clinician.',
+    rehearsal: 'Simulate a missed call. Log the attempt and keep follow-up open.',
+    gate: 'Verify protected time, a working backup route and access to required tests.',
+    question: 'Who follows up when the assigned nurse is away?' },
+  { tier: 'Tier 2', profile: 'Digital and paper records',
+    foundation: 'Map access to visits, medication support and laboratory review across both channels.',
+    rehearsal: 'Record a corrected result on paper during an outage. Reconcile it when access returns.',
+    gate: 'Confirm who checks both records, reviews the correction and communicates the plan.',
+    question: 'How will the next shift find the outstanding result?' },
+  { tier: 'Tier 3', profile: 'Regional coordination',
+    foundation: 'Agree on consultation hours, capacity, escalation routes and the scope of each referral.',
+    rehearsal: 'Send a fictional request when the specialist is away. Test the alternate route and return of advice.',
+    gate: 'Verify who accepts the consultation and who takes each remaining task when advice returns.',
+    question: 'Which tasks stay with the referring team?' },
 ];
 
 const READINESS_STEPS = [
-  { title: 'Read and reconcile', task: 'Compare the article, versioned toolkit and software documentation; record unresolved clinical questions.', owner: 'Clinical lead' },
-  { title: 'Assign responsibility', task: 'Name review, follow-up, escalation and downtime owners; check realistic coverage.', owner: 'Local leadership and clinical team' },
-  { title: 'Rehearse with fictional cases', task: 'Practice missing answers, draft rejection, handoffs and failure recovery without real patient data.', owner: 'Trained evaluation team' },
-  { title: 'Review activation gates', task: 'Resolve clinical, institutional, privacy, security and study requirements before deciding whether to progress.', owner: 'Accountable institutional reviewers' },
+  { title: 'Design with the people involved', task: 'Ask patients, caregivers and staff which steps would be hard to complete. Include community partners and relevant Tribal leadership when defining local priorities and governance.', owner: 'Site lead and community representatives' },
+  { title: 'Check time and coverage', task: 'For each role, compare monthly tasks and minutes per task with protected hours. Include repeat calls, supervision and backup. Identify displaced work and funding gaps.', owner: 'Clinical lead, operations team and executive sponsor' },
+  { title: 'Rehearse with fictional cases', task: 'Use the 12 synthetic scenarios. Record what each team demonstrates, what requires prompting and what remains untested. Correct missed safety steps and repeat the exercise.', owner: 'Local and regional teams with an observer' },
+  { title: 'Decide whether to proceed', task: 'Document clinical authority, response times by urgency, consent, data sharing, funding and institutional approvals. Agree on minimum observations and progression criteria before any study.', owner: 'Site leadership and authorized reviewers' },
 ];
 
 const SANDBOX_JOURNEY = [
@@ -241,17 +243,18 @@ function Hero() {
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 px-6 py-20 md:grid-cols-12 md:py-28">
         <div className="md:col-span-7">
           <p className="text-sm font-medium text-signal">Published resources · Toolkit V3.4.1 · App {APP_RELEASE.version}</p>
-          <h1 className="mt-6 text-[clamp(2.6rem,6vw,5rem)] leading-[1.04] tracking-tight text-cool">
-            Heart failure care{' '}<span className="font-display italic text-[#b4372d]">where there&apos;s no</span>{' '}cardiologist.
+          <h1 className="mt-6 text-[clamp(2.35rem,6vw,5rem)] leading-[1.04] tracking-tight text-cool">
+            Heart failure care{' '}<span className="font-display italic text-[#b4372d]">across rural</span>{' '}communities.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-cool/80">
-            HEARTLAND connects a published implementation framework, a versioned toolkit and an open-source companion App for rural and resource-limited settings.
-            Explore the workflow with fictional cases; clinical judgment stays with people.
+            The HEARTLAND implementation toolkit helps primary care teams explore follow-up after discharge.
+            Use fictional cases to test what a local team can cover and when it needs a regional partner.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <a href="https://doi.org/10.5281/zenodo.23076249" className="inline-flex min-h-12 items-center rounded-full bg-cool px-6 text-base font-medium text-terminal hover:bg-alert">Read Toolkit V3.4.1 →</a>
+            <Link href="/implementation" className="inline-flex min-h-12 items-center rounded-full bg-cool px-6 text-base font-medium text-terminal hover:bg-signal-deep">Rehearse a rural handoff →</Link>
             <a href="#evidence-lab" className="inline-flex min-h-12 items-center rounded-full border border-cool/30 px-6 text-base font-medium text-cool hover:bg-panel">Follow one fictional case ↓</a>
           </div>
+          <p className="mt-4 text-sm leading-relaxed text-signal-deep">Rehearsal candidate {CANDIDATE_VERSION} · Pending clinical review</p>
           <p className="mt-8 max-w-xl text-base leading-relaxed text-cool/80">
             Public demonstration only. Do not enter real patient, personal, or health information.
             Privacy-minimized interaction metadata may be recorded. No clinical or regulatory authorization is implied.
@@ -259,11 +262,11 @@ function Hero() {
         </div>
         <aside className="rounded-3xl border border-grid bg-panel p-6 md:col-span-5 md:p-8" aria-labelledby="start-title">
           <p className="text-sm uppercase tracking-widest text-[#b4372d]">Start here</p>
-          <h2 id="start-title" className="mt-4 text-2xl font-semibold text-cool">Three ways to inspect the work.</h2>
+          <h2 id="start-title" className="mt-4 text-2xl font-semibold text-cool">Choose your starting point.</h2>
           <ol className="mt-6 divide-y divide-grid text-base leading-relaxed text-cool/80">
-            <li className="py-5"><a href="#evidence" className="flex min-h-11 items-center font-semibold text-cool underline underline-offset-4">01 · Read the sources</a><p className="mt-2">Article, toolkit and software have distinct records and versions.</p></li>
+            <li className="py-5"><a href="https://doi.org/10.5281/zenodo.23076249" className="flex min-h-11 items-center font-semibold text-cool underline underline-offset-4">01 · Read Toolkit V3.4.1</a><p className="mt-2">Compare the published edition with the <a href="#evidence" className="underline underline-offset-4">article and software records</a>.</p></li>
             <li className="py-5"><a href={appHref('/sandbox')} className="flex min-h-11 items-center font-semibold text-cool underline underline-offset-4">02 · Explore the synthetic App</a><p className="mt-2">Try population replay, conversations, evidence and human-controlled drafts.</p></li>
-            <li className="py-5"><a href="#local-candidate" className="flex min-h-11 items-center font-semibold text-cool underline underline-offset-4">03 · Inspect implementation status</a><p className="mt-2">Distinguish the deployed software from inactive automation and remaining approval gates.</p></li>
+            <li className="py-5"><Link href="/implementation#resources" className="flex min-h-11 items-center font-semibold text-cool underline underline-offset-4">03 · Get the rehearsal materials</Link><p className="mt-2">Use the worksheets, training scenarios and workload model with synthetic data only.</p></li>
           </ol>
         </aside>
       </div>
@@ -277,9 +280,24 @@ function Problem() {
       <div className="mx-auto grid max-w-[1200px] gap-10 px-6 py-20 md:grid-cols-3">
         <div><p className="text-sm uppercase tracking-widest text-[#b4372d]">The implementation gap</p><h2 className="mt-4 text-3xl leading-tight text-cool">From a recommendation to an accountable workflow.</h2></div>
         <div className="space-y-5 text-base leading-relaxed text-cool/80 md:col-span-2">
-          <p>The framework addresses practical questions for rural teams: how to organize follow-up, accommodate access barriers, identify missing information and make the next responsible person explicit.</p>
-          <p>The article explains the framework; the toolkit contains implementation material; the App offers interactive educational and controlled-evaluation workflows. These are complementary resources, not proof of clinical effectiveness.</p>
-          <a href="https://doi.org/10.7759/cureus.104817" className="inline-flex min-h-11 items-center font-medium text-[#b4372d] underline underline-offset-4">Read the HEARTLAND technical report ↗</a>
+          <p>In a fictional month, a rural clinic has 18 hours for 17.85 hours of work. The nurse needs 10.9 hours and has only 9. Who takes the next call?</p>
+          <nav aria-label="Implementation rehearsal" className="grid gap-x-6 sm:grid-cols-2">
+            {[
+              ['capacity', 'Check eight functions'],
+              ['handoff', 'Trace a missed call'],
+              ['workload', 'Compare hours by role'],
+              ['pilot', 'Discuss the day 90 decision'],
+            ].map(([id, title], index) => (
+              <Link key={id} href={`/implementation#${id}`} className="flex min-h-14 items-center gap-3 border-b border-grid py-2 font-medium text-cool hover:underline">
+                <span className="text-sm text-[#b4372d]">0{index + 1}</span>{title} <span aria-hidden="true" className="ml-auto">→</span>
+              </Link>
+            ))}
+          </nav>
+          <p>The article describes the framework. Use the toolkit and the clinical implementation companion to <a href="#tiers" className="font-medium underline underline-offset-4">compare available resources</a> and <a href="#readiness" className="font-medium underline underline-offset-4">rehearse a handoff</a>. The clinical effectiveness of the combined workflow remains untested.</p>
+          <div className="flex flex-wrap gap-x-6">
+            <a href="https://doi.org/10.7759/cureus.104817" className="inline-flex min-h-11 items-center font-medium text-[#b4372d] underline underline-offset-4">Read the HEARTLAND technical report ↗</a>
+            <a href="#local-candidate" className="inline-flex min-h-11 items-center font-medium underline underline-offset-4">Inspect software deployment status ↓</a>
+          </div>
         </div>
       </div>
     </section>
@@ -434,7 +452,7 @@ function OperationalClarifications() {
           {[
             ['Pharmacy at any tier', 'Community, ambulatory or remote pharmacists may participate when available. Define reconciliation, teaching, access, monitoring and recommendation roles without assuming prescribing authority.'],
             ['Recognize, assess, authorize', 'Trained observers raise concerns; qualified professionals assess them within scope. A title, certificate or software permission alone does not authorize medication changes or disposition.'],
-            ['Referral with context', 'Distinguish planned consultation, urgent assessment and advanced-HF/inpatient evaluation. Retain ownership until an accepted transfer; a request is not completed care.'],
+            ['Referral with context', 'Distinguish a planned consultation, urgent assessment and advanced heart failure or inpatient evaluation. Use the local emergency route when needed without waiting for a routine referral.'],
             ['Prepare and rehearse', 'Four preparation steps, printable worksheets and 12 synthetic scenarios make coverage, communication and recovery gaps visible. Material prepared is not training delivered or clinical readiness.'],
           ].map(([title, description]) => (
             <article key={title} className="rounded-2xl border border-grid bg-terminal p-5">
@@ -530,15 +548,19 @@ function ModuleDeepDives() {
 
 function Tiers() {
   return (
-    <section id="tiers" className="border-b border-grid bg-terminal">
+    <section id="tiers" className="scroll-mt-32 border-b border-grid bg-terminal">
       <div className="mx-auto max-w-[1200px] px-6 py-24">
         <div className="mb-12">
-          <p className="text-base uppercase tracking-[0.2em] text-cool/75">Scale</p>
+          <p className="text-base uppercase tracking-[0.2em] text-cool/75">Implementation tiers</p>
           <h2 className="mt-3 text-[clamp(1.8rem,3.2vw,2.6rem)] leading-[1.15] tracking-tight text-cool">
-            Three tiers for three realities.
+            What can each team cover?
           </h2>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-cool/70">
-            Illustrative planning contexts, not staffing prescriptions or validated service levels. Essential safety education and accountable review apply across tiers; no tier is automatically authorized for clinical use.
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-cool/80">
+            A facility name or rural location cannot determine its tier. For each task and shift, record local coverage, a partner’s explicit agreement, a known gap or an unverified service.
+            Patient risk and clinical urgency remain separate from the resources available.
+          </p>
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-cool/80">
+            For example, a <a className="font-medium underline underline-offset-4" href="https://www.cms.gov/files/document/mln006400-information-critical-access-hospitals.pdf#page=15">Rural Emergency Hospital</a> can rehearse a transfer from observation and confirm who will provide outpatient follow-up. The exercise assumes no local acute inpatient unit.
           </p>
         </div>
 
@@ -551,16 +573,15 @@ function Tiers() {
               <p className="text-base font-medium uppercase tracking-[0.2em] text-[#b4372d]">
                 {t.tier}
               </p>
-              <h3 className="mt-2 text-[18px] font-semibold text-cool">{t.setting}</h3>
-              <p className="mt-3 text-base text-cool/75">{t.staffing}</p>
+              <h3 className="mt-2 text-xl font-semibold text-cool">{t.profile}</h3>
 
-              <dl className="mt-6 space-y-4 text-base text-cool/80">
-                <TierRow label="Foundation">{t.foundation}</TierRow>
+              <dl className="my-6 flex-1 space-y-4 text-base text-cool/80">
+                <TierRow label="Local resources">{t.foundation}</TierRow>
                 <TierRow label="Synthetic rehearsal">{t.rehearsal}</TierRow>
                 <TierRow label="Before activation">{t.gate}</TierRow>
               </dl>
 
-              <div className="mt-6 rounded-lg bg-terminal p-4">
+              <div className="rounded-lg bg-terminal p-4">
                 <p className="text-base font-medium uppercase tracking-[0.15em] text-cool/75">
                   Question to verify
                 </p>
@@ -569,6 +590,10 @@ function Tiers() {
             </div>
           ))}
         </div>
+        <p className="mt-6 max-w-3xl text-base leading-relaxed text-cool/80">
+          The <a className="font-medium underline underline-offset-4" href={appHref('/tier-selector')}>Tier Selector</a> summarizes eight self-reported categories using the lowest selected level.
+          The result cannot verify readiness. Record what remains unknown and address any missing safety function at every tier.
+        </p>
       </div>
     </section>
   );
@@ -587,20 +612,31 @@ function TierRow({ label, children }: { label: string; children: React.ReactNode
 
 function ReadinessPlan() {
   return (
-    <section id="readiness" className="border-b border-grid bg-panel">
+    <section id="readiness" className="scroll-mt-32 border-b border-grid bg-panel">
       <div className="mx-auto max-w-[1200px] px-6 py-24">
-        <p className="text-sm uppercase tracking-widest text-[#b4372d]">Readiness, not a launch schedule</p>
-        <h2 className="mt-4 text-3xl leading-tight text-cool">Rehearse before considering real-world use.</h2>
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-cool/80">A suggested preparation sequence, not a treatment timetable or authorization to enroll patients. Progress depends on evidence and responsible approval, not elapsed days.</p>
+        <p className="text-sm uppercase tracking-widest text-[#b4372d]">Local readiness</p>
+        <h2 className="mt-4 text-3xl leading-tight text-cool">Rehearse a handoff in both directions.</h2>
+        <p className="mt-4 max-w-3xl text-base leading-relaxed text-cool/80">
+          The sending team keeps responsibility until the recipient accepts the specific task. When advice returns, confirm who will act, who will contact the patient and how both teams will verify completion.
+        </p>
         <ol className="mt-8 grid gap-4 md:grid-cols-2">
           {READINESS_STEPS.map((step, index) => (
             <li key={step.title} className="rounded-2xl border border-grid bg-terminal p-6">
               <h3 className="text-xl font-semibold text-cool"><span className="text-[#b4372d]">0{index + 1}</span> · {step.title}</h3>
               <p className="mt-3 text-base leading-relaxed text-cool/80">{step.task}</p>
-              <p className="mt-4 text-sm text-cool"><span className="font-semibold">Suggested owner:</span> {step.owner}</p>
+              <p className="mt-4 text-sm font-medium text-signal"><span className="sr-only">Suggested lead group </span>{step.owner}</p>
             </li>
           ))}
         </ol>
+        <aside id="feasibility" aria-labelledby="feasibility-title" className="mt-8 scroll-mt-32 rounded-2xl border-l-4 border-signal bg-terminal px-6 py-7">
+          <h3 id="feasibility-title" className="text-xl font-semibold text-cool">Proposed feasibility study</h3>
+          <div className="mt-4 grid gap-6 text-base leading-relaxed text-cool/80 lg:grid-cols-3">
+            <p><strong>After local approval.</strong> One or two rural sites and a regional partner could test the workflow for 90 days. No site participation or pilot results are claimed.</p>
+            <p><strong>During the study.</strong> Pause unsafe activities and escalate concerns immediately. Review missed tasks and returned referrals weekly. Compare staff time, costs and feedback from patients, caregivers and staff monthly.</p>
+            <p><strong>At day 90.</strong> Correct gaps and retest. Consider extending to 12 months in total only if agreed criteria are met and the sites approve. Feasibility findings cannot establish clinical benefit or validate the risk score.</p>
+          </div>
+        </aside>
+        <Link href="/implementation#pilot" className="mt-4 inline-flex min-h-11 items-center font-medium text-signal-deep underline underline-offset-4">Try the fictional day 90 review →</Link>
       </div>
     </section>
   );
@@ -633,7 +669,7 @@ function Ecosystem() {
                   <p className="text-base font-medium uppercase tracking-[0.2em] text-[#b4372d]">
                     {site.shortLabel}
                   </p>
-                  <h3 className="mt-3 text-[17px] font-medium text-cool">{site.id === 'app' ? 'Clinical Implementation App' : site.label}</h3>
+                  <h3 className="mt-3 text-[17px] font-medium text-cool">{site.id === 'app' ? 'Clinical implementation companion' : site.label}</h3>
                   <p className="mt-3 text-base leading-relaxed text-cool/70">
                     {ECOSYSTEM_DESCRIPTIONS[site.id] ?? site.tagline}
                   </p>
@@ -748,7 +784,7 @@ function Audience() {
           <AudienceCard
             role="Health-System Admin"
             body="Hospital leadership, nurse informatics, or implementation science lead."
-            read="Module 8 (Implementation) + the Tier Selector quiz."
+            read="Module 8 and the Tier Selector resource profiles."
             doLabel="Map staffing, training, privacy and review responsibilities before planning an evaluation."
             href={appHref('/tier-selector')}
             hrefLabel="Open tier selector"
