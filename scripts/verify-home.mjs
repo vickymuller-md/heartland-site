@@ -78,7 +78,7 @@ for (const label of ['Proposed feasibility study', 'After local approval', '90 d
   check(textOf(feasibility).includes(label), `Study limit missing: ${label}`);
 }
 check(!/<(?:form|input|button|iframe)\b/i.test(readiness), 'Proposed evaluation must not accept registrations or patient data');
-check(!/Toolkit V3\.5|App v1\.12|Pocket Guide v0\.3/i.test(text), 'Keep unreleased candidates separate from the published archives');
+check(!/Toolkit V3\.5|App v1\.12|Pocket Guide v0\.3/i.test(text), 'Distinguish the rehearsal candidate from the established toolkit and software archives');
 for (const doi of ['10.5281/zenodo.23050660', '10.5281/zenodo.23076500', '10.5281/zenodo.25369928', '10.5281/zenodo.22132635', '10.5281/zenodo.23051476', '10.5281/zenodo.23050675']) {
   check(visible.includes(`href="https://doi.org/${doi}"`), `Missing companion archive link: ${doi}`);
 }
@@ -111,6 +111,7 @@ for (const [route, markup] of Object.entries(pages)) {
   const ids = [...markup.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
   check(new Set(ids).size === ids.length, `Duplicate IDs in ${route}`);
   check(textOf(markup).includes('v3.5.0-rc.1 · Pending clinical review'), `Missing candidate status on ${route}`);
+  check(markup.includes('href="https://doi.org/10.5281/zenodo.25370937"'), `Missing rehearsal archive on ${route}`);
   check(markup.includes('href="https://doi.org/10.5281/zenodo.23076249"'), `Missing published toolkit on ${route}`);
   const canonical = markup.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   check(canonical && new URL(canonical).href === `https://heartlandprotocol.org${route}`, `Canonical mismatch on ${route}`);

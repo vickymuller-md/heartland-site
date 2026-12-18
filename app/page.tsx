@@ -242,7 +242,7 @@ function Hero() {
     <section className="border-b border-grid bg-terminal">
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 px-6 py-20 md:grid-cols-12 md:py-28">
         <div className="md:col-span-7">
-          <p className="text-sm font-medium text-signal">Published resources · Toolkit V3.4.1 · App {APP_RELEASE.version}</p>
+          <p className="text-sm font-medium text-signal">Earlier archives · Toolkit V3.4.1 · App {APP_RELEASE.version}</p>
           <h1 className="mt-6 text-[clamp(2.35rem,6vw,5rem)] leading-[1.04] tracking-tight text-cool">
             Heart failure care{' '}<span className="font-display italic text-[#b4372d]">across rural</span>{' '}communities.
           </h1>
@@ -254,7 +254,7 @@ function Hero() {
             <Link href="/implementation" className="inline-flex min-h-12 items-center rounded-full bg-cool px-6 text-base font-medium text-terminal hover:bg-signal-deep">Rehearse a rural handoff →</Link>
             <a href="#evidence-lab" className="inline-flex min-h-12 items-center rounded-full border border-cool/30 px-6 text-base font-medium text-cool hover:bg-panel">Follow one fictional case ↓</a>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-signal-deep">Rehearsal candidate {CANDIDATE_VERSION} · Pending clinical review</p>
+          <p className="mt-4 text-sm leading-relaxed text-signal-deep">Rehearsal candidate {CANDIDATE_VERSION} · Pending clinical review · <a href="https://doi.org/10.5281/zenodo.25370937" className="underline underline-offset-4">View the Zenodo record</a></p>
           <p className="mt-8 max-w-xl text-base leading-relaxed text-cool/80">
             Public demonstration only. Do not enter real patient, personal, or health information.
             Privacy-minimized interaction metadata may be recorded. No clinical or regulatory authorization is implied.
@@ -708,6 +708,7 @@ function Research() {
           <div className="space-y-5 md:col-span-2">
             <div className="grid gap-4 sm:grid-cols-2">
               <ResearchCard title="HEARTLAND article" subtitle="Cureus · peer-reviewed technical report" href="https://doi.org/10.7759/cureus.104817" note="Article DOI 10.7759/cureus.104817 · PMID 41948265. Not a clinical validation trial." />
+              <ResearchCard title={`Rehearsal candidate ${CANDIDATE_VERSION}`} subtitle="Zenodo · synthetic exercises" href="https://doi.org/10.5281/zenodo.25370937" note="Version DOI 10.5281/zenodo.25370937. Site capacity, regional handoffs and proposed pilot design. Clinical review is pending." />
               <ResearchCard title="Toolkit V3.4.1" subtitle="Zenodo · versioned implementation material" href="https://doi.org/10.5281/zenodo.23076249" note="Version DOI 10.5281/zenodo.23076249. Separate from the journal article and software." />
               <ResearchCard title={`App ${APP_RELEASE.version}`} subtitle="Zenodo · published software" href={`https://doi.org/${APP_RELEASE.doi}`} note={`Version DOI ${APP_RELEASE.doi}. The archive contains the tagged source for this release.`} />
               <ResearchCard title="OSF project" subtitle="Project materials and collaboration" href={HEARTLAND_EXTERNAL_LINKS.osf} note="Check each file and its date; a project page is not itself a new validation study." />
@@ -725,7 +726,7 @@ function Research() {
                 <a className="underline underline-offset-4" href="https://doi.org/10.5281/zenodo.19634990">All Atlas versions</a> ·{' '}
                 <a className="underline underline-offset-4" href="https://doi.org/10.20944/preprints202611.2726.v1">Atlas study preprint v1</a>
               </p>
-              <p className="mt-3 text-base leading-relaxed text-cool/80">Use the article DOI for the journal report, the Toolkit V3.4.1 DOI for its archived files, or the App {APP_RELEASE.version} DOI for that software baseline. The companion cards identify the separately archived Pocket Guide v0.2.2, Scoring v1.0.2, Synthetic v0.3.1 and FHIR v0.3.0 source releases. Toolkit V3.4.1, App {APP_RELEASE.version} and Pocket Guide v0.2.2 have separate published archives; a software archive is not evidence of clinical validation or a production deployment.</p>
+              <p className="mt-3 text-base leading-relaxed text-cool/80">Cite the rehearsal candidate for the site exercises, the article for the journal report, Toolkit V3.4.1 for its earlier files and the App {APP_RELEASE.version} DOI for that software baseline. The companion cards identify the separately archived Pocket Guide v0.2.2, Scoring v1.0.2, Synthetic v0.3.1 and FHIR v0.3.0 source releases. Toolkit V3.4.1, App {APP_RELEASE.version} and Pocket Guide v0.2.2 have separate published archives; a software archive is not evidence of clinical validation or a production deployment.</p>
             </div>
           </div>
         </div>

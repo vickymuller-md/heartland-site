@@ -66,7 +66,7 @@ function Intro() {
             </div>
             <p className="mt-5 text-sm leading-relaxed text-cool/80">
               Synthetic data only. Use fictional roles. Do not enter personal details or contact a real service.
-              This draft is separate from <a className="underline underline-offset-4" href="https://doi.org/10.5281/zenodo.23076249">published Toolkit V3.4.1</a>.
+              <a className="underline underline-offset-4" href="https://doi.org/10.5281/zenodo.25370937">Cite this release candidate</a> or consult the separate <a className="underline underline-offset-4" href="https://doi.org/10.5281/zenodo.23076249">published Toolkit V3.4.1</a>.
             </p>
           </div>
           <figure className="rounded-3xl bg-cool p-6 text-terminal sm:p-9">
