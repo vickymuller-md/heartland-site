@@ -58,12 +58,24 @@ for (const label of ['Pharmacy at any tier', 'Recognize, assess, authorize', 'Re
 }
 check(visible.includes('href="https://app.heartlandprotocol.org/guide#implementation-readiness"'), 'Missing public training guide');
 check(visible.includes('href="https://guide.heartlandprotocol.org/readiness"'), 'Missing printable pocket preparation page');
-for (const doi of ['10.5281/zenodo.23050660', '10.5281/zenodo.23076500', '10.5281/zenodo.21323595', '10.5281/zenodo.22132635', '10.5281/zenodo.23051476', '10.5281/zenodo.23050675']) {
+for (const doi of ['10.5281/zenodo.23050660', '10.5281/zenodo.23076500', '10.5281/zenodo.25369928', '10.5281/zenodo.22132635', '10.5281/zenodo.23051476', '10.5281/zenodo.23050675']) {
   check(visible.includes(`href="https://doi.org/${doi}"`), `Missing companion archive link: ${doi}`);
 }
 check(text.includes('the calculator still uses npm v1.0.0') && text.includes('Zod is required'), 'Scoring source archive must not relabel the npm runtime or omit its dependency');
 check(text.includes('Toolkit V3.4.1, App v1.11.0 and Pocket Guide v0.2.2 have separate published archives'), 'Published archives must identify their separate versions');
-check(text.includes('Rural Cardiology Desert Atlas'), 'Atlas card must use its published name');
+const atlas = visible.match(/<article\b[^>]*>[\s\S]*?<\/article>/g)?.find(card => card.includes('href="https://atlas.heartlandprotocol.org"'));
+check(atlas && textOf(atlas).includes('Rural Cardiology Desert Atlas'), 'Atlas card must use its published name');
+check(textOf(atlas).includes('Archived release v0.3.0') && atlas.includes('href="https://doi.org/10.5281/zenodo.25369928"'), 'Atlas card must cite the current software release');
+check(textOf(atlas).includes('1,372 Critical Access Hospitals') && textOf(atlas).includes('cannot verify travel times or appointment availability'), 'Keep the scope of hospital proximity explicit');
+const evidenceLinks = [...section('evidence').matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+for (const [label, doi] of [
+  ['Atlas software v0.3.0', '10.5281/zenodo.25369928'],
+  ['county data from v0.2.0', '10.5281/zenodo.21323595'],
+  ['All Atlas versions', '10.5281/zenodo.19634990'],
+  ['Atlas study preprint v1', '10.20944/preprints202611.2726.v1'],
+]) {
+  check(evidenceLinks.some(([, href, body]) => href === `https://doi.org/${doi}` && textOf(body) === label), `Incorrect Atlas citation: ${label}`);
+}
 check(!/href="https:\/\/doi\.org\/10\.5281\/zenodo\.23076249"[^>]*>[^<]*(?:App|Pocket|REDCap|FHIR|Scoring|Synthetic|Atlas)/.test(visible), 'Protocol DOI must not label a companion');
 check(text.includes('did not evaluate the HEARTLAND App or its AI'), 'Studies must not imply product validation');
 check(visible.includes('href="https://app.heartlandprotocol.org/sandbox?utm_source=heartlandprotocol.org&amp;utm_medium=referral&amp;utm_campaign=ecosystem_navigation"'), 'Preserve the sandbox referral destination');

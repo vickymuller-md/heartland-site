@@ -178,6 +178,13 @@ const SANDBOX_CAPABILITIES = [
   },
 ];
 
+const ATLAS_RELEASE = { version: 'v0.3.0', doi: '10.5281/zenodo.25369928' };
+const ECOSYSTEM_DESCRIPTIONS: Partial<Record<string, string>> = {
+  app: 'Educational companion with synthetic workflows, calculators, bounded AI and human review.',
+  scoring: 'Ten weighted criteria, 0–18 points. Source archive v1.0.2; the calculator still uses npm v1.0.0. Zod is required. Proposed framework pending validation.',
+  atlas: 'Compare county cardiology records with straight-line distances from 1,372 Critical Access Hospitals. The map cannot verify travel times or appointment availability.',
+};
+
 // Archived software/document identities of each ecosystem resource (Zenodo
 // version DOIs). The Toolkit and the article keep their
 // own identities elsewhere on this page; these never stand in for them.
@@ -185,7 +192,7 @@ const ECOSYSTEM_RELEASES: Partial<Record<string, { version: string; doi: string 
   app: APP_RELEASE,
   scoring: { version: 'v1.0.2', doi: '10.5281/zenodo.23050660' },
   guide: { version: 'v0.2.2', doi: '10.5281/zenodo.23076500' },
-  atlas: { version: 'v0.2.0', doi: '10.5281/zenodo.21323595' },
+  atlas: ATLAS_RELEASE,
   redcap: { version: 'v1.0.2', doi: '10.5281/zenodo.22132635' },
   synthetic: { version: 'v0.3.1', doi: '10.5281/zenodo.23051476' },
   fhir: { version: 'v0.3.0', doi: '10.5281/zenodo.23050675' },
@@ -628,7 +635,7 @@ function Ecosystem() {
                   </p>
                   <h3 className="mt-3 text-[17px] font-medium text-cool">{site.id === 'app' ? 'Clinical Implementation App' : site.label}</h3>
                   <p className="mt-3 text-base leading-relaxed text-cool/70">
-                    {site.id === 'app' ? 'Educational companion with synthetic workflows, calculators, bounded AI and human review.' : site.id === 'scoring' ? 'Ten weighted criteria, 0–18 points. Source archive v1.0.2; the calculator still uses npm v1.0.0. Zod is required. Proposed framework pending validation.' : site.tagline}
+                    {ECOSYSTEM_DESCRIPTIONS[site.id] ?? site.tagline}
                   </p>
                   <p className="mt-6 text-base text-cool/75 transition-colors group-hover:text-[#b4372d]">
                     {site.url.replace('https://', '')} →
@@ -675,6 +682,13 @@ function Research() {
             </div>
             <div className="rounded-2xl border border-grid bg-terminal p-6">
               <h3 className="text-lg font-semibold text-cool">Cite the resource you used.</h3>
+              <p className="mt-3 text-base leading-relaxed text-cool/80">
+                <a className="font-medium underline underline-offset-4" href={`https://doi.org/${ATLAS_RELEASE.doi}`}>Atlas software {ATLAS_RELEASE.version}</a>{' '}
+                adds a hospital map and rurality comparisons using the unchanged{' '}
+                <a className="underline underline-offset-4" href="https://doi.org/10.5281/zenodo.21323595">county data from v0.2.0</a>.{' '}
+                <a className="underline underline-offset-4" href="https://doi.org/10.5281/zenodo.19634990">All Atlas versions</a> ·{' '}
+                <a className="underline underline-offset-4" href="https://doi.org/10.20944/preprints202611.2726.v1">Atlas study preprint v1</a>
+              </p>
               <p className="mt-3 text-base leading-relaxed text-cool/80">Use the article DOI for the journal report, the Toolkit V3.4.1 DOI for its archived files, or the App {APP_RELEASE.version} DOI for that software baseline. The companion cards identify the separately archived Pocket Guide v0.2.2, Scoring v1.0.2, Synthetic v0.3.1 and FHIR v0.3.0 source releases. Toolkit V3.4.1, App {APP_RELEASE.version} and Pocket Guide v0.2.2 have separate published archives; a software archive is not evidence of clinical validation or a production deployment.</p>
             </div>
           </div>
