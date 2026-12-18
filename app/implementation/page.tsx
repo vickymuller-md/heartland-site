@@ -5,7 +5,7 @@ import { CANDIDATE_VERSION, MATERIALS } from './materials';
 import { CoverageExercise, WorkloadExercise } from './rehearsal';
 
 const title = 'Rehearse a rural handoff';
-const description = `Use synthetic cases to check eight functions, compare staffing by role and discuss a proposed pilot. Candidate ${CANDIDATE_VERSION} is pending clinical review.`;
+const description = `Use synthetic cases in HEARTLAND ${CANDIDATE_VERSION} to check eight functions, compare staffing by role and discuss a proposed pilot.`;
 
 export const metadata: Metadata = {
   title, description,
@@ -40,7 +40,7 @@ const prose = 'mt-4 text-base leading-relaxed text-cool/85';
 function Heading({ step, children }: { step: number; children: React.ReactNode }) {
   return (
     <>
-      <p className="hidden border-b border-signal pb-2 font-semibold text-signal-deep print:block">HEARTLAND {CANDIDATE_VERSION} &nbsp; / &nbsp; Synthetic rehearsal only &nbsp; / &nbsp; Pending clinical review</p>
+      <p className="hidden border-b border-signal pb-2 font-semibold text-signal-deep print:block">HEARTLAND {CANDIDATE_VERSION} &nbsp; / &nbsp; Synthetic rehearsal only</p>
       <p className="text-sm font-semibold text-[#b4372d]">0{step} &nbsp; / &nbsp; {steps[step - 1][1]}</p>
       <h2 id={`${steps[step - 1][0]}-title`} className="mt-4 text-[clamp(1.8rem,3.2vw,2.6rem)] leading-[1.15] tracking-tight">{children}</h2>
     </>
@@ -53,7 +53,7 @@ function Intro() {
       <div className="mx-auto max-w-[1200px] px-5 pb-6 pt-8 sm:px-6 lg:pt-14">
         <div className="grid gap-9 lg:grid-cols-[1.25fr_1fr] lg:items-center lg:gap-16">
           <div>
-            <p className="text-sm font-medium leading-relaxed text-signal-deep">Candidate {CANDIDATE_VERSION} · Pending clinical review</p>
+            <p className="text-sm font-medium leading-relaxed text-signal-deep">Release candidate {CANDIDATE_VERSION} · Synthetic exercises</p>
             <h1 className="mt-5 max-w-2xl text-[clamp(2.6rem,6.1vw,5.25rem)] leading-[1.04] tracking-tight">
               Who takes the <span className="font-display italic text-[#b4372d]">next call?</span>
             </h1>
@@ -191,7 +191,7 @@ export default function ImplementationPage() {
         <div className={section}>
           <div>
             <Heading step={5}>Take the exercise offline.</Heading>
-            <p className="mt-4 text-sm font-medium leading-relaxed text-signal-deep">Candidate {CANDIDATE_VERSION} · Pending clinical review</p>
+            <p className="mt-4 text-sm font-medium leading-relaxed text-signal-deep">Release candidate {CANDIDATE_VERSION} · Synthetic exercises</p>
             <p className={prose}>Start with the overview and keep the seven files together. Use a PDF reader for the worksheets, a spreadsheet editor for the workbook and a text editor for Markdown files.</p>
             <p className={prose}>Synthetic exercises only. These materials authorize no patient care, study recruitment, billing or sharing of real data.</p>
             <div className="mt-5 flex flex-col items-start">

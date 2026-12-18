@@ -254,7 +254,7 @@ function Hero() {
             <Link href="/implementation" className="inline-flex min-h-12 items-center rounded-full bg-cool px-6 text-base font-medium text-terminal hover:bg-signal-deep">Rehearse a rural handoff →</Link>
             <a href="#evidence-lab" className="inline-flex min-h-12 items-center rounded-full border border-cool/30 px-6 text-base font-medium text-cool hover:bg-panel">Follow one fictional case ↓</a>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-signal-deep">Rehearsal candidate {CANDIDATE_VERSION} · Pending clinical review · <a href="https://doi.org/10.5281/zenodo.25370937" className="underline underline-offset-4">View the Zenodo record</a></p>
+          <p className="mt-4 text-sm leading-relaxed text-signal-deep">Release candidate {CANDIDATE_VERSION} · Synthetic exercises · <a href="https://doi.org/10.5281/zenodo.25370937" className="underline underline-offset-4">View the Zenodo record</a></p>
           <p className="mt-8 max-w-xl text-base leading-relaxed text-cool/80">
             Public demonstration only. Do not enter real patient, personal, or health information.
             Privacy-minimized interaction metadata may be recorded. No clinical or regulatory authorization is implied.
@@ -708,7 +708,7 @@ function Research() {
           <div className="space-y-5 md:col-span-2">
             <div className="grid gap-4 sm:grid-cols-2">
               <ResearchCard title="HEARTLAND article" subtitle="Cureus · peer-reviewed technical report" href="https://doi.org/10.7759/cureus.104817" note="Article DOI 10.7759/cureus.104817 · PMID 41948265. Not a clinical validation trial." />
-              <ResearchCard title={`Rehearsal candidate ${CANDIDATE_VERSION}`} subtitle="Zenodo · synthetic exercises" href="https://doi.org/10.5281/zenodo.25370937" note="Version DOI 10.5281/zenodo.25370937. Site capacity, regional handoffs and proposed pilot design. Clinical review is pending." />
+              <ResearchCard title={`Rehearsal candidate ${CANDIDATE_VERSION}`} subtitle="Zenodo · synthetic exercises" href="https://doi.org/10.5281/zenodo.25370937" note="Version DOI 10.5281/zenodo.25370937. Site capacity, regional handoffs and proposed pilot design." />
               <ResearchCard title="Toolkit V3.4.1" subtitle="Zenodo · versioned implementation material" href="https://doi.org/10.5281/zenodo.23076249" note="Version DOI 10.5281/zenodo.23076249. Separate from the journal article and software." />
               <ResearchCard title={`App ${APP_RELEASE.version}`} subtitle="Zenodo · published software" href={`https://doi.org/${APP_RELEASE.doi}`} note={`Version DOI ${APP_RELEASE.doi}. The archive contains the tagged source for this release.`} />
               <ResearchCard title="OSF project" subtitle="Project materials and collaboration" href={HEARTLAND_EXTERNAL_LINKS.osf} note="Check each file and its date; a project page is not itself a new validation study." />

@@ -127,7 +127,7 @@ const pages = { '/': visible, '/implementation': exercise };
 for (const [route, markup] of Object.entries(pages)) {
   const ids = [...markup.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
   check(new Set(ids).size === ids.length, `Duplicate IDs in ${route}`);
-  check(textOf(markup).includes('v3.5.0-rc.1 · Pending clinical review'), `Missing candidate status on ${route}`);
+  check(textOf(markup).includes('Release candidate v3.5.0-rc.1 · Synthetic exercises'), `Missing candidate status on ${route}`);
   check(markup.includes('href="https://doi.org/10.5281/zenodo.25370937"'), `Missing rehearsal archive on ${route}`);
   check(markup.includes('href="https://doi.org/10.5281/zenodo.23076249"'), `Missing published toolkit on ${route}`);
   const canonical = markup.match(/<link rel="canonical" href="([^"]+)"/)?.[1];

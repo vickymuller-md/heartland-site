@@ -9,8 +9,8 @@ Umbrella site for the HEARTLAND Protocol open research and implementation ecosys
 Open `/implementation` to rehearse a referral across two fictional teams.
 Review eight functions for one shift, change the staffing scenario and inspect
 the two monthly samples before discussing day 90. Selections are local to the page.
-The seven files in `public/resources` belong to toolkit v3.5.0-rc.1, pending
-clinical review. The published toolkit and application citations remain separate.
+The seven files in `public/resources` belong to the v3.5.0-rc.1 toolkit candidate.
+The published toolkit and application citations remain separate.
 The postbuild check covers the home page, implementation steps and downloads.
 
 ## Software preservation
